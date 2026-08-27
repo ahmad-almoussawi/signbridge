@@ -1,0 +1,109 @@
+/* src/components/SignFeedback.css */
+
+.sf-badge {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  max-width: calc(100% - 1rem);
+  padding: 0.22rem 0.55rem;
+  border-radius: 100px;
+  font-size: 0.66rem;
+  font-weight: 500;
+  font-family: var(--font-body, system-ui, sans-serif);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+/* ── idle — quiet, mostly invisible ─────────────────────────────────────── */
+.sf-idle {
+  background: rgba(20, 21, 26, 0.55);
+  border: 1px solid rgba(244, 242, 236, 0.08);
+  color: rgba(244, 242, 236, 0.35);
+}
+.sf-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(244, 242, 236, 0.3);
+  flex-shrink: 0;
+}
+
+/* ── holding — a sign is being read, building up ────────────────────────── */
+.sf-holding {
+  background: rgba(20, 21, 26, 0.78);
+  border: 1px solid rgba(204, 107, 58, 0.35);
+  color: rgba(244, 242, 236, 0.85);
+}
+.sf-dot-active {
+  background: var(--signal, #cc6b3a);
+  animation: sf-pulse 0.9s ease-in-out infinite;
+}
+@keyframes sf-pulse {
+  0%, 100% { opacity: 1;   transform: scale(1); }
+  50%      { opacity: 0.5; transform: scale(0.75); }
+}
+.sf-word {
+  text-transform: capitalize;
+  font-weight: 700;
+  color: #ff9a52;
+}
+
+/* ── confirmed — brief green flash the instant it's recognised ─────────── */
+.sf-confirmed {
+  background: rgba(20, 21, 26, 0.82);
+  border: 1px solid rgba(77, 214, 154, 0.45);
+  color: rgba(244, 242, 236, 0.9);
+  animation: sf-pop 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.sf-confirmed svg { color: #4dd69a; flex-shrink: 0; }
+.sf-confirmed .sf-word { color: #4dd69a; }
+.sf-sent {
+  font-size: 0.6rem;
+  color: rgba(77, 214, 154, 0.7);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+@keyframes sf-pop {
+  from { transform: scale(0.85); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+/* ── queued — words waiting to be sent as a phrase, counting down ──────── */
+.sf-queued {
+  background: rgba(20, 21, 26, 0.78);
+  border: 1px solid rgba(126, 179, 247, 0.3);
+  color: rgba(244, 242, 236, 0.8);
+}
+.sf-queue-words {
+  text-transform: capitalize;
+  font-weight: 600;
+  color: rgba(126, 179, 247, 0.95);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── progress bar, shared ───────────────────────────────────────────────── */
+.sf-bar {
+  width: 34px;
+  height: 3px;
+  border-radius: 100px;
+  background: rgba(244, 242, 236, 0.14);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.sf-bar-fill {
+  height: 100%;
+  border-radius: 100px;
+  background: var(--signal, #cc6b3a);
+  transition: width 0.06s linear;
+}
+.sf-bar-drain .sf-bar-fill {
+  background: rgba(126, 179, 247, 0.85);
+}

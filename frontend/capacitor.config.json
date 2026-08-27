@@ -1,0 +1,5 @@
+{
+  "appId": "com.signbridge.app",
+  "appName": "signbridge",
+  "webDir": "dist"
+}

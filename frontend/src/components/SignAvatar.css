@@ -1,0 +1,198 @@
+/* src/components/SignAvatar.css */
+
+.sign-avatar-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  background: #080b12;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 0 1px rgba(126,179,247,0.10),
+    0 6px 32px rgba(0,0,0,0.55);
+}
+
+.sign-avatar-canvas-wrap {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  position: relative;
+}
+
+.sign-avatar-canvas {
+  display: block;
+  /* actual size set by ResizeObserver in JS */
+}
+
+.sign-avatar-hud {
+  position: absolute;
+  top: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.50rem;
+  padding: 0.30rem 0.85rem;
+  border-radius: 100px;
+  background: rgba(8,11,18,0.82);
+  border: 1px solid rgba(126,179,247,0.16);
+  backdrop-filter: blur(12px);
+  white-space: nowrap;
+  z-index: 4;
+}
+
+.sav-label {
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: rgba(244,242,236,0.35);
+}
+
+.sav-word {
+  font-size: 0.90rem;
+  font-weight: 700;
+  color: #ff8c42;
+  letter-spacing: 0.01em;
+  animation: sav-pop 0.18s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+@keyframes sav-pop {
+  from { transform: scale(0.75); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+.sav-queue {
+  font-size: 0.58rem;
+  color: rgba(244,242,236,0.28);
+}
+
+.sav-idle {
+  font-size: 0.68rem;
+  color: rgba(244,242,236,0.36);
+  letter-spacing: 0.04em;
+}
+
+/* pulse dot */
+.sav-listen-dot {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(77,214,200,0.32);
+  animation: sav-pulse 2.6s ease-in-out infinite;
+  flex-shrink: 0;
+}
+.sav-listen-dot--active {
+  background: rgba(77,214,200,0.88);
+  animation: sav-pulse-fast 0.65s ease-in-out infinite;
+}
+@keyframes sav-pulse {
+  0%,100% { opacity:0.38; box-shadow:0 0 0 0 rgba(77,214,200,0.22); }
+  50%     { opacity:0.80; box-shadow:0 0 0 5px rgba(77,214,200,0);  }
+}
+@keyframes sav-pulse-fast {
+  0%,100% { box-shadow:0 0 0 0 rgba(77,214,200,0.45); }
+  50%     { box-shadow:0 0 0 7px rgba(77,214,200,0);  }
+}
+
+.sign-avatar-legend {
+  position: absolute;
+  bottom: 0.65rem;
+  right: 0.80rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.57rem;
+  color: rgba(244,242,236,0.25);
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+.sav-dot {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  opacity: 0.80;
+}
+
+.sav-speed-control {
+  position: absolute;
+  bottom: 0.65rem;
+  left: 0.80rem;
+  display: flex;
+  align-items: center;
+  gap: 0.40rem;
+  z-index: 4;
+  /* Same pill style as the legend area */
+  padding: 0.28rem 0.60rem;
+  border-radius: 100px;
+  background: rgba(8,11,18,0.70);
+  border: 1px solid rgba(126,179,247,0.10);
+  backdrop-filter: blur(10px);
+}
+
+.sav-speed-icon {
+  font-size: 0.62rem;
+  opacity: 0.55;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.sav-speed-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #ff8c42;
+  min-width: 2.0rem;
+  text-align: right;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+/* ── Range input — cross-browser flat track + amber thumb ─────────────────── */
+.sav-speed-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 76px;
+  height: 3px;
+  border-radius: 100px;
+  background: rgba(126,179,247,0.22);
+  outline: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Webkit thumb */
+.sav-speed-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff8c42;
+  cursor: pointer;
+  box-shadow: 0 0 0 2px rgba(255,140,66,0.25), 0 0 8px rgba(255,140,66,0.45);
+  transition: box-shadow 0.15s ease;
+}
+.sav-speed-slider::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 0 3px rgba(255,140,66,0.35), 0 0 12px rgba(255,140,66,0.60);
+}
+
+/* Firefox thumb */
+.sav-speed-slider::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: none;
+  border-radius: 50%;
+  background: #ff8c42;
+  cursor: pointer;
+  box-shadow: 0 0 0 2px rgba(255,140,66,0.25), 0 0 8px rgba(255,140,66,0.45);
+}
+
+/* Firefox track */
+.sav-speed-slider::-moz-range-track {
+  height: 3px;
+  border-radius: 100px;
+  background: rgba(126,179,247,0.22);
+}

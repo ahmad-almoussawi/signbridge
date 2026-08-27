@@ -1,0 +1,5 @@
+@import './tokens.css';
+
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; font-family: var(--font-body); background: var(--ink); }
+#root { min-height: 100vh; }

@@ -1,0 +1,111 @@
+/* tokens.css — SignBridge design system */
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  /* ── surfaces — a cool, slightly blue-black ink, not flat gray ── */
+  --ink: #0a0c11;
+  --ink-raised: #0f1218;
+  --surface: #12151d;
+  --surface-raised: #171b24;
+  --surface-sunken: #07090d;
+  --surface-glass: rgba(23, 27, 36, 0.6);
+
+  /* ── lines ── */
+  --line: rgba(233, 236, 244, 0.07);
+  --line-strong: rgba(233, 236, 244, 0.14);
+  --line-signal: rgba(216, 122, 61, 0.35);
+
+  /* ── text ── */
+  --paper: #edeef2;
+  --muted: #92969f;
+  --muted-dim: #5d616b;
+
+
+  --signal: #d97a3f;
+  --signal-bright: #ef9558;
+  --signal-dim: rgba(217, 122, 63, 0.12);
+  --signal-line: rgba(217, 122, 63, 0.4);
+
+  --sign: #33c2b3;
+  --sign-bright: #5fe3d4;
+  --sign-dim: rgba(51, 194, 179, 0.12);
+  --sign-line: rgba(51, 194, 179, 0.4);
+
+  /* legacy alias kept so nothing silently breaks */
+  --signal-teal: var(--sign);
+
+  /* ── status ── */
+  --success: #6bb583;
+  --success-dim: rgba(107, 181, 131, 0.12);
+  --danger: #d9695b;
+  --danger-dim: rgba(217, 105, 91, 0.12);
+
+  --font-display: 'Bricolage Grotesque', 'Instrument Sans', sans-serif;
+  --font-body: 'Instrument Sans', -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* ── motion ── */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── depth / 3D primitives ── */
+  --persp: 1400px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md: 0 10px 28px rgba(0,0,0,0.35), 0 2px 8px rgba(0,0,0,0.25);
+  --shadow-lg: 0 24px 60px rgba(0,0,0,0.45), 0 6px 18px rgba(0,0,0,0.3);
+  --shadow-signal: 0 12px 32px rgba(217,122,63,0.16);
+  --shadow-sign: 0 12px 32px rgba(51,194,179,0.16);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--font-body); background: var(--ink); color: var(--paper); }
+
+::selection { background: var(--signal-dim); color: var(--signal-bright); }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted-dim); }
+
+:focus-visible {
+  outline: 2px solid var(--signal-bright);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.node-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(233,236,244,0.14) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, black 30%, transparent 75%);
+}
+
+/* ── shared 3D tilt utility ── */
+.tilt-card {
+  transform-style: preserve-3d;
+  transform: perspective(var(--persp)) rotateX(0deg) rotateY(0deg) translateZ(0);
+  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), border-color 0.3s var(--ease);
+}
+.tilt-card:hover {
+  transform: perspective(var(--persp)) rotateX(3deg) rotateY(-3deg) translateY(-4px) translateZ(6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .tilt-card:hover { transform: none; }
+}

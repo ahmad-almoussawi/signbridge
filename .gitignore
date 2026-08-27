@@ -1,0 +1,44 @@
+# ── Secrets / environment files ────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Node / frontend build artifacts ────────────────────────────────────────
+node_modules/
+dist/
+dist-ssr/
+build/
+
+# ── Android (Capacitor) build outputs ──────────────────────────────────────
+frontend/android/app/build/
+frontend/android/build/
+frontend/android/.gradle/
+frontend/android/.kotlin/
+frontend/android/local.properties
+frontend/android/app/src/main/assets/public/
+frontend/android/app/src/main/assets/capacitor.config.json
+frontend/android/app/src/main/assets/capacitor.plugins.json
+*.apk
+*.aab
+*.aar
+
+# ── Python (backend / training) ────────────────────────────────────────────
+venv/
+env/
+.venv/
+__pycache__/
+*.pyc
+
+# ── Model weights ───────────────────────────────────────────────────────────
+*.pt
+*.pth
+*.onnx
+*.task
+
+# ── IDE ──────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+
+# ── OS junk ──────────────────────────────────────────────────────────────────
+Thumbs.db
+.DS_Store
